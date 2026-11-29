@@ -40,9 +40,7 @@ export function Header() {
       <header className="site-header">
         <div className="site-width header-inner">
           <Link to="/" className="brand">
-            <span className="brand-symbol" aria-hidden="true">
-              [u.]
-            </span>
+            <img src="/images/mu-monogram.svg" alt="" className="brand-symbol" />
             {profile.name}
           </Link>
           <nav className="desktop-nav" aria-label={copy.nav.title}>
