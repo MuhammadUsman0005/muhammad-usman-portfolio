@@ -1,0 +1,37 @@
+:root {
+  --paper: oklch(0.98264 0.009468 299.2445);
+  --surface: oklch(1 0 0);
+  --surface-tint: oklch(0.966862 0.01603 282.2783);
+  --ink: oklch(0.22472 0.039102 265.9753);
+  --ink-muted: oklch(0.397292 0.025578 276.2814);
+  --line: oklch(0.829432 0.023885 277.8856);
+  --accent-blue: oklch(0.54615 0.215208 262.8809);
+  --accent-strong: oklch(0.488198 0.217165 264.3763);
+  --accent-deep: oklch(0.459091 0.203106 261.3662);
+  --status-positive: oklch(0.43868 0.095567 162.4519);
+  --status-tint: oklch(0.964 0.022 164);
+  --danger: oklch(0.506025 0.192652 27.7018);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent-blue);
+  --primary-foreground: var(--surface);
+  --secondary: var(--surface-tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-tint);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-tint);
+  --accent-foreground: var(--accent-deep);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--surface);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--accent-blue);
+  --radius: 0.75rem;
+  --shadow-interactive: 0 8px 24px oklch(0.224 0.038 268 / 0.05);
+  --font-body: "Inter", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
+}

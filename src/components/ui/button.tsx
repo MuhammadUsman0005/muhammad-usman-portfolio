@@ -9,6 +9,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        journal: "text-foreground hover:text-primary text-action",
+        journalPrimary: "text-primary hover:text-accent-foreground text-action",
+        resume: "border border-primary bg-primary text-primary-foreground hover:bg-accent-strong",
+        filter:
+          "border border-border bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
+        filterActive: "border border-primary bg-primary text-primary-foreground",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
@@ -18,6 +24,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
+        text: "h-auto p-0 rounded-none",
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
