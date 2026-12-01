@@ -134,10 +134,10 @@ export function Ledger() {
     </div>
   );
 }
-export function ContactBand() {
+export function ContactBand({ showHeading = true }: { showHeading?: boolean }) {
   return (
     <section id="contact" className="section contact-band">
-      <SectionHeading number="07" title={copy.sections.contact} />
+      {showHeading && <SectionHeading number="07" title={copy.sections.contact} />}
       <Reveal>
         <h2>{copy.contact.title}</h2>
         <p>{copy.contact.homeIntro}</p>

@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile, copy } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { SectionHeading, Reveal, Toolbox, Ledger, Dummy, ContactBand } from "./primitives";
+import { Reveal, Toolbox, Ledger, Dummy, ContactBand } from "./primitives";
 import { ProjectCollection, ArchiveLink } from "./project-display";
 import { LocationLabel } from "./layout";
 export function Home() {
@@ -13,7 +13,6 @@ export function Home() {
     <>
       <section className="hero" id="intro">
         <div className="hero-topline">
-          <span className="mono-label">{copy.eyebrow}</span>
           <LocationLabel />
         </div>
         <motion.div
@@ -62,13 +61,8 @@ export function Home() {
             </Link>
           </Button>
         </div>
-        <div className="hero-bottom">
-          <span className="mono-label">{copy.hero.note}</span>
-          <ArrowDown size={15} className="text-muted-foreground" aria-hidden="true" />
-        </div>
       </section>
       <section id="about" className="section">
-        <SectionHeading number="02" title={copy.sections.about} />
         <Reveal>
           <div className="about-grid">
             <div className="about-copy">
@@ -94,7 +88,6 @@ export function Home() {
         </Reveal>
       </section>
       <section id="projects" className="section">
-        <SectionHeading number="03" title={copy.sections.projects} />
         <Reveal>
           <div className="section-intro">
             <h2>{copy.projects.subtitle}</h2>
@@ -104,7 +97,6 @@ export function Home() {
         </Reveal>
       </section>
       <section id="skills" className="section">
-        <SectionHeading number="04" title={copy.sections.skills} />
         <Reveal>
           <div className="section-intro">
             <h2>{copy.skills.subtitle}</h2>
@@ -114,7 +106,6 @@ export function Home() {
         </Reveal>
       </section>
       <section id="journey" className="section">
-        <SectionHeading number="05" title={copy.sections.journey} />
         <Reveal>
           <div className="section-intro">
             <h2>{copy.journey.subtitle}</h2>
@@ -123,7 +114,6 @@ export function Home() {
         </Reveal>
       </section>
       <section id="work" className="section">
-        <SectionHeading number="06" title={copy.sections.work} />
         <Reveal>
           <div className="section-intro">
             <h2>{copy.work.title}</h2>
@@ -141,7 +131,7 @@ export function Home() {
           </div>
         </Reveal>
       </section>
-      <ContactBand />
+      <ContactBand showHeading={false} />
     </>
   );
 }
