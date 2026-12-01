@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
   type ErrorComponentProps,
+  useLocation,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -104,12 +105,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isHome = useLocation().pathname === "/";
 
   return (
     <QueryClientProvider client={queryClient}>
       <Header />
-      <div className="site-width page-layout">
-        <IndexRail />
+      <div className={isHome ? "site-width page-layout has-index-rail" : "site-width page-layout"}>
+        {isHome && <IndexRail />}
         <main id="main-content" className="main-column" tabIndex={-1}>
           <Outlet />
         </main>

@@ -14,11 +14,11 @@ const navItems = [
   { label: copy.nav.contact, to: "/contact" },
 ] as const;
 const sections = [
-  { id: "intro", number: "01", label: copy.sections.intro },
-  { id: "about", number: "02", label: copy.sections.about },
-  { id: "projects", number: "03", label: copy.nav.projects },
-  { id: "skills", number: "04", label: copy.sections.skills },
-  { id: "journey", number: "05", label: copy.sections.journey },
+  { id: "intro",  label: copy.sections.intro },
+  { id: "about",  label: copy.sections.about },
+  { id: "projects", label: copy.nav.projects },
+  { id: "skills", label: copy.sections.skills },
+  { id: "journey", label: copy.sections.journey },
 ];
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -28,10 +28,10 @@ export function Header() {
   }, [location.pathname, location.hash]);
   const isActive = (item: (typeof navItems)[number]) =>
     "hash" in item
-      ? location.pathname === "/" && location.hash === item.hash
+      ? location.pathname === "/" && location.hash.replace(/^#/, "") === item.hash
       : item.to === "/"
         ? location.pathname === "/" && !location.hash
-        : location.pathname.startsWith(item.to);
+        : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -40,29 +40,35 @@ export function Header() {
       <header className="site-header">
         <div className="site-width header-inner">
           <Link to="/" className="brand">
-            <img src="/images/mu-monogram.svg" alt="" className="brand-symbol" />
+            <img src="/images/Code_Generated_Image.svg" alt="" className="brand-monogram" />
             {profile.name}
           </Link>
           <nav className="desktop-nav" aria-label={copy.nav.title}>
-            {navItems.map((item) => (
-              <Link
-                to={item.to}
-                {...("hash" in item ? { hash: item.hash } : {})}
-                key={item.label}
-                className={`nav-link ${isActive(item) ? "active" : ""}`}
-                aria-current={isActive(item) ? "page" : undefined}
-              >
-                {item.label}
-                {isActive(item) && (
-                  <motion.span
-                    layoutId="navigation-line"
-                    className="nav-underline"
-                    transition={{ duration: 0.2 }}
-                  />
-                )}
-              </Link>
-            ))}
-            <Button asChild variant="resume" size="sm">
+            {navItems.map((item) => {
+              const active = isActive(item);
+              return (
+                <Link
+                  to={item.to}
+                  {...("hash" in item ? { hash: item.hash } : {})}
+                  activeOptions={{ exact: true, includeHash: true }}
+                  activeProps={{ className: "" }}
+                  key={item.label}
+                  className={`nav-link ${active ? "active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="navigation-line"
+                      className="nav-underline"
+                      initial={false}
+                      transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+            <Button asChild variant="resume" size="default" className="header-resume">
               <Link to="/resume">
                 {copy.nav.resume}
                 <ArrowUpRight />
@@ -77,7 +83,7 @@ export function Header() {
                 className="mobile-toggle"
                 aria-label={copy.nav.open}
               >
-                <Menu />
+                <Menu size={26} strokeWidth={1.8} aria-hidden="true" />
               </Button>
             </Dialog.Trigger>
             <Dialog.Portal>
@@ -86,23 +92,34 @@ export function Header() {
                 <div className="menu-header">
                   <Dialog.Title className="mono-label">{copy.nav.title}</Dialog.Title>
                   <Dialog.Close asChild>
-                    <Button size="icon" variant="ghost" aria-label={copy.nav.close}>
-                      <X />
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="menu-close"
+                      aria-label={copy.nav.close}
+                    >
+                      <X size={26} strokeWidth={1.8} aria-hidden="true" />
                     </Button>
                   </Dialog.Close>
                 </div>
                 <nav className="menu-links" aria-label={copy.nav.title}>
-                  {navItems.map((item) => (
-                    <Link
-                      to={item.to}
-                      {...("hash" in item ? { hash: item.hash } : {})}
-                      key={item.label}
-                      onClick={() => setOpen(false)}
-                      className={isActive(item) ? "text-primary" : ""}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                  {navItems.map((item) => {
+                    const active = isActive(item);
+                    return (
+                      <Link
+                        to={item.to}
+                        {...("hash" in item ? { hash: item.hash } : {})}
+                        activeOptions={{ exact: true, includeHash: true }}
+                        activeProps={{ className: "" }}
+                        key={item.label}
+                        onClick={() => setOpen(false)}
+                        className={active ? "active" : ""}
+                        aria-current={active ? "page" : undefined}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
                   <Button asChild variant="resume">
                     <Link to="/resume" onClick={() => setOpen(false)}>
                       {copy.nav.resume}
@@ -126,9 +143,10 @@ export function IndexRail() {
     if (!home) return;
     const update = () => {
       let current = "intro";
+      const navOffset = window.innerWidth <= 767 ? 72 : 88;
       for (const section of sections) {
         const el = document.getElementById(section.id);
-        if (el && el.getBoundingClientRect().top < 210) current = section.id;
+        if (el && el.getBoundingClientRect().top <= navOffset + 24) current = section.id;
       }
       setActive(current);
     };
@@ -138,32 +156,21 @@ export function IndexRail() {
   }, [home]);
   return (
     <aside className="index-rail" aria-label={copy.nav.title}>
-      <div className="mono-label rail-title">{copy.nav.title} /</div>
+      {/* <div className="mono-label rail-title">{copy.nav.title} /</div> */}
       <nav>
-        {sections.map((section) =>
-          home ? (
-            <a
-              href={`#${section.id}`}
-              key={section.id}
-              className={`rail-link ${active === section.id ? "active" : ""}`}
-              aria-current={active === section.id ? "location" : undefined}
-            >
-              <span className="rail-number">{section.number}</span>
-              {section.label}
-            </a>
-          ) : (
-            <Link to="/" hash={section.id} key={section.id} className="rail-link">
-              <span className="rail-number">{section.number}</span>
-              {section.label}
-            </Link>
-          ),
-        )}
+        {sections.map((section) => (
+          <a
+            href={`#${section.id}`}
+            key={section.id}
+            className={`rail-link ${active === section.id ? "active" : ""}`}
+            aria-current={active === section.id ? "location" : undefined}
+          >
+            {/* <span className="rail-number">{section.number}</span> */}
+            <span className="rail-indicator" aria-hidden="true" />
+            <span className="rail-label">{section.label}</span>
+          </a>
+        ))}
       </nav>
-      <div className="mono-label rail-location">
-        {profile.location}
-        <br />
-        {profile.role}
-      </div>
     </aside>
   );
 }

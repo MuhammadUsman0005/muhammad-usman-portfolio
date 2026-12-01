@@ -7,7 +7,7 @@ export const profile = {
   role: "AI/ML Student Developer",
   location: "Peshawar, Pakistan",
   positioning:
-    "Building practical software and exploring intelligent solutions through Artificial Intelligence and Machine Learning.",
+    "I am a BS Artificial Intelligence student in Peshawar who learns by creating. Outside the academic setting I actively pursue self-learning in Python, machine learning and SQL and implement my learnings in real-life projects like Student Dropout Prediction System.",
   education: "BS Artificial Intelligence",
   institution: "Islamia College University",
   semester: "5th semester",
@@ -59,7 +59,7 @@ export const copy = {
     work: "How I work",
     contact: "Let’s connect",
   },
-  eyebrow: "A personal index of work & learning",
+  // eyebrow: "A personal index of work & learning",
   hero: {
     projects: "Explore projects",
     about: "A little about me",
