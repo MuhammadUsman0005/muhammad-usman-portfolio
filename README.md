@@ -1,7 +1,7 @@
 # Screenshot Perfect
 
 Implement exactly the screenshot and nothing else
-
+git ls-files | awk -F/ '{for(i=1;i<NF;i++) printf "  "; print "|-- " $NF}'
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable

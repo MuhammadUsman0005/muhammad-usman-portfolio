@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" fill="none" color="#F8FAFC" role="img" aria-labelledby="title">
+  <title id="title">MU monogram</title>
+  <defs>
+    <linearGradient id="accent" x1="26" y1="78" x2="104" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <!-- Geometric M -->
+  <path d="M13 81V24.5C13 20.5 17.7 18.4 20.7 21L51.5 49L82.3 21C85.3 18.4 90 20.5 90 24.5V81"
+        stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rounded U, tucked into the M -->
+  <path d="M67 38V61.5C67 74.2 74.8 81 87.5 81H96C108.7 81 116 73.8 116 61.5V25"
+        stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signature diagonal accent -->
+  <path d="M28 78C48 73 67 57 83 43C91 36 99 31 108 28"
+        stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+</svg>
